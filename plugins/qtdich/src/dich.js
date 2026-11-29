@@ -21,6 +21,7 @@ function buildDict() {
             if (zh.length > MAXLEN) MAXLEN = zh.length;
         });
     };
+    add(TERMS_TXT, "w");
     add(TITLES_TXT, "t");
     DICT["\u8001\u5e08"] = {v: "l\u00e3o s\u01b0", g: "", t: "l"};
     add(NAMES_TXT, "n");

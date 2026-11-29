@@ -1,6 +1,7 @@
 load("util.js");
 load("names.js");
 load("titles.js");
+load("terms.js");
 load("dich.js");
 function execute(url) {
     var doc = getDoc(url);
