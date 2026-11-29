@@ -1,0 +1,20 @@
+# vBook extensions
+
+Kho extension cho vBook. Mỗi trang là một thư mục trong `plugins/`.
+
+## Thêm kho vào vBook
+Vào *Kho lưu trữ* → dấu **+** → dán:
+
+    https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugin.json
+
+## Thêm plugin mới
+1. Tạo `plugins/<ten>/` gồm `plugin.json`, `icon.png`, `src/*.js`.
+2. Chạy `python3 build.py` (tự đóng zip vào `dist/` và cập nhật `plugin.json`).
+3. Commit + push.
+
+Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi chạy lại `build.py`.
+
+## Plugin hiện có
+- `truyencogiaothaox`: truyencogiaothaox.net
+- `xtruyen`: xtruyen.vn
+- `apptruyenchu`: apptruyenchu.app

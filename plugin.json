@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "author": "user",
+    "description": "Kho extension vBook"
+  },
+  "data": [
+    {
+      "name": "App Truyen Chu",
+      "author": "user",
+      "version": 6,
+      "source": "https://www.apptruyenchu.app",
+      "regexp": "(https?://)?(www\\.)?apptruyenchu\\.(app|pro)/truyen/.+",
+      "description": "Doc truyen chu tu apptruyenchu.app",
+      "locale": "vi_VN",
+      "type": "novel",
+      "nsfw": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/apptruyenchu.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/apptruyenchu/icon.png"
+    },
+    {
+      "name": "Truyện Cô Giáo Thảo",
+      "author": "vBook Community",
+      "version": 1,
+      "source": "https://truyencogiaothaox.net",
+      "description": "Đọc truyện trên trang Truyện Cô Giáo Thảo",
+      "locale": "vi_VN",
+      "regexp": "(https?://)?(www\\.)?truyencogiaothaox\\.net/.+",
+      "type": "novel",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/truyencogiaothaox.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/truyencogiaothaox/icon.png"
+    },
+    {
+      "name": "Xtruyen",
+      "author": "user",
+      "version": 4,
+      "source": "https://xtruyen.vn",
+      "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
+      "description": "Đọc truyện chữ từ xtruyen.vn",
+      "locale": "vi_VN",
+      "type": "novel",
+      "nsfw": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/xtruyen.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/xtruyen/icon.png"
+    }
+  ]
+}

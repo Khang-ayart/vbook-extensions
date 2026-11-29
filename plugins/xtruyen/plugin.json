@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "Xtruyen",
+    "author": "user",
+    "version": 4,
+    "source": "https://xtruyen.vn",
+    "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
+    "description": "Đọc truyện chữ từ xtruyen.vn",
+    "locale": "vi_VN",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}

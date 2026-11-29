@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "Truyện Cô Giáo Thảo",
+    "author": "vBook Community",
+    "version": 1,
+    "source": "https://truyencogiaothaox.net",
+    "description": "Đọc truyện trên trang Truyện Cô Giáo Thảo",
+    "locale": "vi_VN",
+    "regexp": "(https?://)?(www\\.)?truyencogiaothaox\\.net/.+",
+    "type": "novel",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "genre": "genre.js"
+  }
+}
