@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "name": "Salty Vixen",
+    "author": "user",
+    "version": 1,
+    "source": "https://www.saltyvixenstories.com",
+    "regexp": "(https?://)?(www\\.)?saltyvixenstories\\.com/[^/]+/?$",
+    "description": "Doc truyen tu saltyvixenstories.com (chuyen muc Truyen Viet Nam)",
+    "locale": "vi_VN",
+    "type": "novel",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}
