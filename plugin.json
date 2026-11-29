@@ -20,7 +20,7 @@
     {
       "name": "QT Dich",
       "author": "RyoK",
-      "version": 2,
+      "version": 3,
       "source": "https://www.69shuba.com",
       "regexp": "(https?://)?(www\\.)?69shuba\\.com/(book|txt)/.+",
       "description": "Google Dich + QT ten/xung ho (nguon: 69shuba)",
