@@ -31,11 +31,11 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/saltyvixen/icon.png"
     },
     {
-      "name": "Truyện Cô Giáo Thảo",
-      "author": "vBook Community",
-      "version": 2,
+      "name": "Truyen Co Giao Thao",
+      "author": "user",
+      "version": 3,
       "source": "https://truyencogiaothaox.net",
-      "description": "Đọc truyện trên trang Truyện Cô Giáo Thảo",
+      "description": "Doc truyen tu truyencogiaothaox.net",
       "locale": "vi_VN",
       "regexp": "(https?://)?(www\\.)?truyencogiaothaox\\.net/.+",
       "type": "novel",
