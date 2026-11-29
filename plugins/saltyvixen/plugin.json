@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "Salty Vixen",
-    "author": "user",
-    "version": 2,
+    "author": "RyoK",
+    "version": 3,
     "source": "https://www.saltyvixenstories.com",
     "regexp": "(https?://)?(www\\.)?saltyvixenstories\\.com/[^/]+/?$",
     "description": "Doc truyen tu saltyvixenstories.com (chuyen muc Truyen Viet Nam)",

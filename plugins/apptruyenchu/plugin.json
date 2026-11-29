@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "App Truyen Chu",
-    "author": "user",
-    "version": 7,
+    "author": "RyoK",
+    "version": 8,
     "source": "https://www.apptruyenchu.app",
     "regexp": "(https?://)?(www\\.)?apptruyenchu\\.(app|pro)/truyen/.+",
     "description": "Doc truyen chu tu apptruyenchu.app",

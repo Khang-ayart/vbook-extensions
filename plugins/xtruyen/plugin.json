@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "Xtruyen",
-    "author": "user",
-    "version": 5,
+    "author": "RyoK",
+    "version": 6,
     "source": "https://xtruyen.vn",
     "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
     "description": "Đọc truyện chữ từ xtruyen.vn",

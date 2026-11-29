@@ -1,13 +1,13 @@
 {
   "metadata": {
-    "author": "user",
+    "author": "RyoK",
     "description": "Kho extension vBook"
   },
   "data": [
     {
       "name": "App Truyen Chu",
-      "author": "user",
-      "version": 7,
+      "author": "RyoK",
+      "version": 8,
       "source": "https://www.apptruyenchu.app",
       "regexp": "(https?://)?(www\\.)?apptruyenchu\\.(app|pro)/truyen/.+",
       "description": "Doc truyen chu tu apptruyenchu.app",
@@ -19,8 +19,8 @@
     },
     {
       "name": "Salty Vixen",
-      "author": "user",
-      "version": 2,
+      "author": "RyoK",
+      "version": 3,
       "source": "https://www.saltyvixenstories.com",
       "regexp": "(https?://)?(www\\.)?saltyvixenstories\\.com/[^/]+/?$",
       "description": "Doc truyen tu saltyvixenstories.com (chuyen muc Truyen Viet Nam)",
@@ -32,8 +32,8 @@
     },
     {
       "name": "Truyen Co Giao Thao",
-      "author": "user",
-      "version": 3,
+      "author": "RyoK",
+      "version": 4,
       "source": "https://truyencogiaothaox.net",
       "description": "Doc truyen tu truyencogiaothaox.net",
       "locale": "vi_VN",
@@ -45,8 +45,8 @@
     },
     {
       "name": "Xtruyen",
-      "author": "user",
-      "version": 5,
+      "author": "RyoK",
+      "version": 6,
       "source": "https://xtruyen.vn",
       "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
       "description": "Đọc truyện chữ từ xtruyen.vn",
