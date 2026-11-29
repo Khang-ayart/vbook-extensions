@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Salty Vixen",
     "author": "user",
-    "version": 1,
+    "version": 2,
     "source": "https://www.saltyvixenstories.com",
     "regexp": "(https?://)?(www\\.)?saltyvixenstories\\.com/[^/]+/?$",
     "description": "Doc truyen tu saltyvixenstories.com (chuyen muc Truyen Viet Nam)",

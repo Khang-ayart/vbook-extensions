@@ -2,7 +2,7 @@
   "metadata": {
     "name": "App Truyen Chu",
     "author": "user",
-    "version": 6,
+    "version": 7,
     "source": "https://www.apptruyenchu.app",
     "regexp": "(https?://)?(www\\.)?apptruyenchu\\.(app|pro)/truyen/.+",
     "description": "Doc truyen chu tu apptruyenchu.app",

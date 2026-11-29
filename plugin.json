@@ -7,7 +7,7 @@
     {
       "name": "App Truyen Chu",
       "author": "user",
-      "version": 6,
+      "version": 7,
       "source": "https://www.apptruyenchu.app",
       "regexp": "(https?://)?(www\\.)?apptruyenchu\\.(app|pro)/truyen/.+",
       "description": "Doc truyen chu tu apptruyenchu.app",
@@ -20,7 +20,7 @@
     {
       "name": "Salty Vixen",
       "author": "user",
-      "version": 1,
+      "version": 2,
       "source": "https://www.saltyvixenstories.com",
       "regexp": "(https?://)?(www\\.)?saltyvixenstories\\.com/[^/]+/?$",
       "description": "Doc truyen tu saltyvixenstories.com (chuyen muc Truyen Viet Nam)",
@@ -33,7 +33,7 @@
     {
       "name": "Truyện Cô Giáo Thảo",
       "author": "vBook Community",
-      "version": 1,
+      "version": 2,
       "source": "https://truyencogiaothaox.net",
       "description": "Đọc truyện trên trang Truyện Cô Giáo Thảo",
       "locale": "vi_VN",
@@ -46,7 +46,7 @@
     {
       "name": "Xtruyen",
       "author": "user",
-      "version": 4,
+      "version": 5,
       "source": "https://xtruyen.vn",
       "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
       "description": "Đọc truyện chữ từ xtruyen.vn",
