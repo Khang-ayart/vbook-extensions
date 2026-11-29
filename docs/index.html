@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QT Web - RyoK</title>
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--tx:#1a1c1e;--mut:#5b6670;--pri:#1a6a83;--bd:#d9e0e6}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#192027;--tx:#e6ebef;--mut:#9aa7b1;--pri:#6fc3dc;--bd:#2c3740}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+header{padding:14px 16px;font-weight:700;font-size:20px}
+nav{display:flex;gap:8px;padding:0 12px 8px}nav button{flex:1}
+main{padding:0 12px 80px;max-width:820px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+textarea{width:100%;min-height:150px;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{background:var(--pri);color:#fff;border:0;border-radius:20px;padding:10px 16px;font:inherit;cursor:pointer}
+button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+select,input[type=number]{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit}
+.mut{color:var(--mut);font-size:14px}.out p{margin:0 0 .8em}.zh{color:var(--mut);font-size:14px;margin:0}
+.chip{display:inline-block;border:1px solid var(--bd);border-radius:10px;padding:2px 8px;margin:2px}
+.chip b{color:var(--pri)}.hide{display:none}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.slot:last-child{border:0}
+</style>
+</head>
+<body>
+<header>QT Web <span class="mut">· Google dịch + QT sửa lại</span></header>
+<nav><button id="tabT">Dịch</button><button id="tabD" class="sec">Từ điển</button></nav>
+<main>
+<section id="pT">
+ <div class="card">
+  <textarea id="src" placeholder="Dán chữ Trung vào đây (nhiều đoạn, nhiều chương đều được)…"></textarea>
+  <div class="row">
+   <select id="mode"><option value="gt">Google + QT</option><option value="qt">QT thuần</option></select>
+   <button id="go">Dịch</button>
+   <button id="look" class="sec">Tra từ</button>
+   <button id="clr" class="sec">Xoá</button>
+  </div>
+  <div id="stat" class="mut"></div>
+ </div>
+ <div class="card hide" id="outCard">
+  <div class="row"><button id="copy" class="sec">Sao chép</button><button id="dl" class="sec">Tải .txt</button>
+   <label class="mut"><input type="checkbox" id="showZh"> hiện bản gốc</label></div>
+  <div id="out" class="out"></div>
+ </div>
+</section>
+<section id="pD" class="hide">
+ <div class="card">
+  <b>Nạp từ điển</b> <span class="mut">(file nằm trong máy bạn, không đưa lên mạng)</span>
+  <div id="slots"></div>
+  <div class="mut">Hỗ trợ .txt (UTF-8 hoặc UTF-16) và .zip chứa file txt.</div>
+ </div>
+ <div class="card">
+  <b>Tên riêng của tôi</b> <span class="mut">(ưu tiên cao nhất, mỗi dòng <code>萧炎=Tiêu Viêm|nam</code>, giới tính <code>nam</code>/<code>nu</code> có thể bỏ)</span>
+  <textarea id="own" style="min-height:120px"></textarea>
+ </div>
+ <div class="card">
+  <b>Cài đặt dịch</b>
+  <div class="row"><label>Ưu tiên</label><select id="nf"><option value="1">Name &gt; VP</option><option value="0">VP &gt; Name</option></select></div>
+  <div class="row"><label>Cụm từ dài nhất</label><input type="number" id="mp" min="2" max="20" value="12" style="width:80px"></div>
+  <div class="row"><label>Google + QT: VP bảo vệ cụm từ</label><input type="number" id="vm" min="2" max="6" value="3" style="width:70px"><span class="mut">chữ trở lên</span></div>
+  <div class="mut">Rule.txt chưa dùng trong bản này.</div>
+ </div>
+</section>
+</main>
+<script src="core.js"></script>
+<script>
+var SLOTS=[["vp","VietPhrase"],["names","Name"],["titles","Pronouns (xưng hô/chức danh)"],["pa","PhienAm"]];
+var packs={vp:"",names:"",titles:"",pa:"",own:""};
+var $=function(i){return document.getElementById(i)};
+var lastLines=[],lastZh=[];
+
+/* ---- IndexedDB ---- */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("qtweb",1);r.onupgradeneeded=function(){r.result.createObjectStore("p")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbGet(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction("p").objectStore("p").get(k);q.onsuccess=function(){res(q.result||"")};q.onerror=function(){res("")}})}).catch(function(){return ""})}
+function idbSet(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction("p","readwrite");t.objectStore("p").put(v,k);t.oncomplete=function(){res(true)};t.onerror=function(){res(false)}})}).catch(function(){return false})}
+
+function decode(buf){
+ var b=new Uint8Array(buf);
+ if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder("utf-16le").decode(b.subarray(2));
+ if(b[0]===0xFE&&b[1]===0xFF)return new TextDecoder("utf-16be").decode(b.subarray(2));
+ var s=new TextDecoder("utf-8").decode(b);return s.charCodeAt(0)===0xFEFF?s.substring(1):s;
+}
+function readFile(f){
+ return f.arrayBuffer().then(function(buf){
+  if(!/\.zip$/i.test(f.name))return decode(buf);
+  return new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js";s.onload=res;s.onerror=function(){rej(new Error("Khong tai duoc thu vien giai nen"))};document.head.appendChild(s)})
+  .then(function(){var z=fflate.unzipSync(new Uint8Array(buf));var k=Object.keys(z).filter(function(n){return /\.txt$/i.test(n)})[0];if(!k)throw new Error("Khong co file txt trong zip");return decode(z[k])});
+ });
+}
+function count(t){var n=0,i=-1;while((i=t.indexOf("\n",i+1))>=0)n++;return t?n+1:0}
+
+function drawSlots(){
+ $("slots").innerHTML="";
+ SLOTS.forEach(function(s){
+  var d=document.createElement("div");d.className="slot";
+  d.innerHTML='<div><b>'+s[1]+'</b><div class="mut" id="c_'+s[0]+'">'+(packs[s[0]]?count(packs[s[0]]).toLocaleString("vi")+" mục":"chưa nạp")+'</div></div>';
+  var lb=document.createElement("label");lb.className="mut";
+  var inp=document.createElement("input");inp.type="file";inp.accept=".txt,.zip,text/plain";inp.style.maxWidth="190px";
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;$("c_"+s[0]).textContent="đang đọc…";
+   readFile(f).then(function(t){packs[s[0]]=t;return idbSet(s[0],t)}).then(function(ok){$("c_"+s[0]).textContent=count(packs[s[0]]).toLocaleString("vi")+" mục"+(ok?" (đã lưu)":" (chưa lưu được)")})
+   .catch(function(e){$("c_"+s[0]).textContent="lỗi: "+e.message})};
+  lb.appendChild(inp);d.appendChild(lb);$("slots").appendChild(d);
+ });
+}
+
+/* ---- cai dat ---- */
+function opts(){return{mode:$("mode").value,nameFirst:$("nf").value==="1",maxPhrase:parseInt($("mp").value,10)||12,vpMin:parseInt($("vm").value,10)||3}}
+function saveCfg(){try{localStorage.setItem("qtweb",JSON.stringify({mode:$("mode").value,nf:$("nf").value,mp:$("mp").value,vm:$("vm").value,own:$("own").value}))}catch(e){}}
+function loadCfg(){try{var c=JSON.parse(localStorage.getItem("qtweb")||"{}");if(c.mode)$("mode").value=c.mode;if(c.nf)$("nf").value=c.nf;if(c.mp)$("mp").value=c.mp;if(c.vm)$("vm").value=c.vm;if(c.own)$("own").value=c.own}catch(e){}}
+["mode","nf","mp","vm","own"].forEach(function(i){$(i).addEventListener("change",saveCfg);$(i).addEventListener("input",saveCfg)});
+
+/* ---- tab ---- */
+function tab(t){$("pT").classList.toggle("hide",t!=="T");$("pD").classList.toggle("hide",t!=="D");$("tabT").classList.toggle("sec",t!=="T");$("tabD").classList.toggle("sec",t!=="D")}
+$("tabT").onclick=function(){tab("T")};$("tabD").onclick=function(){tab("D")};
+
+/* ---- dich ---- */
+function getLines(){return $("src").value.split("\n").map(function(s){return s.replace(/　/g," ").trim()}).filter(Boolean)}
+function render(){
+ var h="";lastLines.forEach(function(l,i){h+=(($("showZh").checked&&lastZh[i])?'<p class="zh"></p>':"")+"<p></p>"});
+ var o=$("out");o.innerHTML=h;var ps=o.querySelectorAll("p"),k=0;
+ lastLines.forEach(function(l,i){if($("showZh").checked&&lastZh[i])ps[k++].textContent=lastZh[i];ps[k++].textContent=l});
+}
+$("showZh").onchange=render;
+$("go").onclick=function(){
+ var lines=getLines();if(!lines.length){$("stat").textContent="Chưa có chữ để dịch.";return}
+ packs.own=$("own").value;var o=opts(),t0=Date.now();
+ $("go").disabled=true;$("stat").textContent="Đang dịch…";
+ setTimeout(function(){
+  QT.translate(lines,packs,o,function(d,n){$("stat").textContent="Google: "+d+"/"+n})
+  .then(function(r){
+   lastLines=r.lines;lastZh=lines;$("outCard").classList.remove("hide");render();
+   var m=r.mode==="gt"?"Google + QT":(r.mode==="qt"?"QT thuần":"QT thuần (Google không dùng được: "+r.error+")");
+   $("stat").textContent=m+" · "+((Date.now()-t0)/1000).toFixed(1)+"s"+(o.mode==="gt"&&!packs.pa?" · chưa nạp PhienAm nên VP chưa được dùng":"");
+  }).catch(function(e){$("stat").textContent="Lỗi: "+e.message}).then(function(){$("go").disabled=false});
+ },20);
+};
+$("look").onclick=function(){
+ var t=$("src").value.trim();if(!t)return;packs.own=$("own").value;
+ var rows=QT.wordTable(t,packs,opts()),h="";
+ rows.forEach(function(r){h+='<span class="chip">'+r.zh.replace(/</g,"&lt;")+" → <b>"+r.vi.replace(/</g,"&lt;")+'</b> <span class="mut">'+r.src+"</span></span>"});
+ $("outCard").classList.remove("hide");$("out").innerHTML=h;lastLines=[];$("stat").textContent=rows.length+" mục";
+};
+$("clr").onclick=function(){$("src").value="";$("out").innerHTML="";$("outCard").classList.add("hide");$("stat").textContent=""};
+$("copy").onclick=function(){var t=lastLines.join("\n\n");try{navigator.clipboard.writeText(t).then(function(){$("stat").textContent="Đã sao chép"})}catch(e){$("stat").textContent="Không sao chép được"}};
+$("dl").onclick=function(){var b=new Blob([lastLines.join("\n\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ban-dich.txt";a.click()};
+
+/* ---- khoi dong ---- */
+loadCfg();drawSlots();
+Promise.all(SLOTS.map(function(s){return idbGet(s[0]).then(function(v){packs[s[0]]=v})})).then(function(){
+ drawSlots();
+ var u=new URLSearchParams(location.search),q=u.get("q")||u.get("text")||u.get("s")||u.get("word")||u.get("query");
+ if(!q&&location.search.length>1&&location.search.indexOf("=")<0){try{q=decodeURIComponent(location.search.substring(1))}catch(e){}}
+ if(!q&&location.hash.indexOf("#q=")===0){try{q=decodeURIComponent(location.hash.substring(3))}catch(e){}}
+ if(q){$("src").value=q;if(u.get("mode"))$("mode").value=u.get("mode");(q.length<=12?$("look"):$("go")).click()}
+});
+</script>
+</body>
+</html>
