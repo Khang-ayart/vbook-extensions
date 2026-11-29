@@ -18,6 +18,19 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/apptruyenchu/icon.png"
     },
     {
+      "name": "QT Dich",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://www.69shuba.com",
+      "regexp": "(https?://)?(www\\.)?69shuba\\.com/(book|txt)/.+",
+      "description": "Google Dich + QT ten/xung ho (nguon: 69shuba)",
+      "locale": "zh_CN",
+      "type": "novel",
+      "nsfw": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/qtdich.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/qtdich/icon.png"
+    },
+    {
       "name": "Salty Vixen",
       "author": "RyoK",
       "version": 3,
