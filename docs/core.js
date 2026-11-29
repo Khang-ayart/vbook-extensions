@@ -133,7 +133,7 @@ function tokenize(par, D, minLen) {
 }
 
 function capitalize(s) {
-    return s.replace(/(^|[.!?]\s+|[“"«]\s*)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
+    return s.replace(/(^[\u201c"\u00ab]?|[.!?][\u201d"\u00bb]?\s+[\u201c"\u00ab]?)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
 }
 
 function tidy(s) {
