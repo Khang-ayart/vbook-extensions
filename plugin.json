@@ -14,8 +14,8 @@
       "locale": "vi_VN",
       "type": "novel",
       "nsfw": false,
-      "path": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/dist/apptruyenchu.zip",
-      "icon": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/plugins/apptruyenchu/icon.png"
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/apptruyenchu.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/apptruyenchu/icon.png"
     },
     {
       "name": "Salty Vixen",
@@ -27,8 +27,8 @@
       "locale": "vi_VN",
       "type": "novel",
       "nsfw": true,
-      "path": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/dist/saltyvixen.zip",
-      "icon": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/plugins/saltyvixen/icon.png"
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/saltyvixen.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/saltyvixen/icon.png"
     },
     {
       "name": "Truyen Co Giao Thao",
@@ -40,8 +40,8 @@
       "regexp": "(https?://)?(www\\.)?truyencogiaothaox\\.net/.+",
       "type": "novel",
       "nsfw": true,
-      "path": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/dist/truyencogiaothaox.zip",
-      "icon": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/plugins/truyencogiaothaox/icon.png"
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/truyencogiaothaox.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/truyencogiaothaox/icon.png"
     },
     {
       "name": "Xtruyen",
@@ -53,8 +53,8 @@
       "locale": "vi_VN",
       "type": "novel",
       "nsfw": false,
-      "path": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/dist/xtruyen.zip",
-      "icon": "https://raw.githubusercontent.com/RyoK/vbook-extensions/main/plugins/xtruyen/icon.png"
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/xtruyen.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/xtruyen/icon.png"
     }
   ]
 }

@@ -5,7 +5,7 @@ Kho extension cho vBook. Mỗi trang là một thư mục trong `plugins/`.
 ## Thêm kho vào vBook
 Vào *Kho lưu trữ* → dấu **+** → dán:
 
-    https://raw.githubusercontent.com/RyoK/vbook-extensions/main/plugin.json
+    https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugin.json
 
 ## Thêm plugin mới
 1. Tạo `plugins/<ten>/` gồm `plugin.json`, `icon.png`, `src/*.js`.
