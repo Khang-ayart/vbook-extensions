@@ -3,11 +3,21 @@ var DICT = null;
 var MAXLEN = 2;
 var GCHUNK = 1200;
 
-function buildDict() {
-    if (DICT) return;
+// Chi nap nhung muc co chu dau xuat hien trong van ban dang dich (nhe + nhanh)
+function charSet(lines) {
+    var cs = {};
+    for (var i = 0; i < lines.length; i++) {
+        var s = String(lines[i]);
+        for (var j = 0; j < s.length; j++) cs[s.charAt(j)] = 1;
+    }
+    return cs;
+}
+
+function buildDict(cs) {
     DICT = {};
     var add = function (txt, kind) {
         String(txt).split("\n").forEach(function (l) {
+            if (!l || (cs && !cs[l.charAt(0)])) return;
             l = l.trim();
             if (!l || l.charAt(0) === "#") return;
             var p = l.indexOf("=");
@@ -17,11 +27,12 @@ function buildDict() {
             var vi = rest[0].trim();
             var g = rest.length > 1 ? rest[1].trim() : "";
             if (!zh || !vi) return;
+            if (cs) { for (var q = 1; q < zh.length; q++) if (!cs[zh.charAt(q)]) return; }
             DICT[zh] = {v: vi, g: g, t: kind};
             if (zh.length > MAXLEN) MAXLEN = zh.length;
         });
     };
-    add(TERMS_TXT, "w");
+    if (typeof PACK_TERMS === "undefined" || PACK_TERMS) add(TERMS_TXT, "w");
     add(TITLES_TXT, "t");
     DICT["\u8001\u5e08"] = {v: "l\u00e3o s\u01b0", g: "", t: "l"};
     add(NAMES_TXT, "n");
@@ -29,7 +40,6 @@ function buildDict() {
 
 // Thay ten/chuc danh bang ky hieu Q<so>Q de Google khong dich
 function protect(par, store) {
-    buildDict();
     var toks = [], buf = "", i = 0;
     while (i < par.length) {
         var hit = null, len = 0;
@@ -120,6 +130,7 @@ function gt(text) {
 // lines: mang doan tieng Trung -> mang doan tieng Viet
 function dichLines(lines) {
     var store = [], prot = [];
+    buildDict(charSet(lines));
     for (var i = 0; i < lines.length; i++) prot.push(protect(lines[i], store));
     var out = [], cur = [], size = 0;
     var flush = function () {

@@ -24,3 +24,6 @@ function bookId(url) {
 function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+
+// Bat/tat tung goi tu dien (false = khong nap, nhe hon)
+var PACK_TERMS = true;
