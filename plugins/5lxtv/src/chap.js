@@ -1,69 +1,51 @@
 load('config.js');
 
-function clean(u) {
-    return String(u || "")
-        .replace(/\\u0026/g, "&")
-        .replace(/\\u002F/gi, "/")
-        .replace(/\\\//g, "/")
-        .replace(/&amp;/g, "&")
-        .trim();
-}
-
-function isMedia(u) {
-    return /\.(m3u8|mp4|webm|mkv|m4v)(\?|#|$)/i.test(u);
-}
-
-// Quét trang tập: <video>/<source>/iframe, JSON-LD (contentUrl/embedUrl) và mọi URL .m3u8/.mp4 trong HTML/script
+// Trang tap khong ghi san link m3u8. Player cua site goi:
+//   /api/play/<slug>?t=<t>&n=<n>   (tra ve noi dung m3u8)
+// voi slug, t, n nam trong script cua trang tap (moi lan tai trang co token moi).
 function execute(url) {
     url = normalizeUrl(url);
-    let response = fetch(url, { headers: { "Referer": BASE_URL + "/" } });
-    if (!response.ok) return Response.error("HTTP " + response.status);
+    let slug = slugFromUrl(url);
+    if (!slug) return Response.error("URL khong hop le");
+
+    let response = http(url);
+    if (!response.ok) return Response.error("HTTP " + response.status + " (" + url + ")");
     let html = String(response.text());
-    let doc = Html.parse(html);
 
-    let urls = [];
-    let seen = {};
-    function add(u) {
-        u = clean(u);
-        if (!u || u.charAt(0) === "#" || u.indexOf("data:") === 0) return;
-        u = absUrl(u);
-        if (seen[u]) return;
-        seen[u] = true;
-        urls.push(u);
+    let t = "";
+    let n = "";
+
+    // Cach 1: bien rieng cua player (var slug / var t / var n)
+    let mt = html.match(/var\s+t\s*=\s*(\d+)\s*;/);
+    let mn = html.match(/var\s+n\s*=\s*["']([0-9a-f]+)["']\s*;/i);
+    let ms = html.match(/var\s+slug\s*=\s*["']([^"']+)["']/);
+    if (mt && mn && (!ms || ms[1] === slug)) {
+        t = mt[1];
+        n = mn[1];
     }
 
-    doc.select("video[src], video source[src], source[src]").forEach(function (el) { add(el.attr("src")); });
-    doc.select("video[data-src]").forEach(function (el) { add(el.attr("data-src")); });
-
-    let re = /https?:(?:\\?\/){2}[^"'\s<>\\]+?\.(?:m3u8|mp4)(?:\?[^"'\s<>\\]*)?/gi;
-    let mm;
-    while ((mm = re.exec(html)) !== null) add(mm[0]);
-
-    let ld = /"(?:contentUrl|embedUrl|videoUrl|hls|m3u8|src)"\s*:\s*"([^"]+)"/gi;
-    while ((mm = ld.exec(html)) !== null) {
-        let u = clean(mm[1]);
-        if (isMedia(u)) add(u);
-    }
-
-    let media = urls.filter(isMedia);
-    let tracks = [];
-    media.forEach(function (u, i) {
-        tracks.push({
-            title: media.length > 1 ? "Server " + (i + 1) : "Mặc định",
-            data: JSON.stringify({ url: u, page: url })
-        });
-    });
-
-    if (tracks.length === 0) {
-        // Dự phòng: iframe nhúng player
-        doc.select("iframe[src]").forEach(function (el, i) {
-            let u = absUrl(clean(el.attr("src")));
-            if (u && !/google|facebook|twitter|cloudflare/i.test(u)) {
-                tracks.push({ title: "Embed " + (i + 1), data: JSON.stringify({ url: u, page: url }) });
+    // Cach 2: mang EPS, lay dung tap theo slug
+    if (!t || !n) {
+        let me = html.match(/EPS\s*=\s*(\[[\s\S]*?\])\s*,\s*CUR\s*=/);
+        if (me) {
+            try {
+                JSON.parse(me[1]).forEach(function (e) {
+                    if (e && e.s === slug) {
+                        t = String(e.t);
+                        n = String(e.k);
+                    }
+                });
+            } catch (err) {
             }
-        });
+        }
     }
 
-    if (tracks.length === 0) return Response.error("Không tìm thấy link phát (trang đổi cấu trúc, cần cập nhật script)");
-    return Response.success(tracks);
+    if (!t || !n) return Response.error("Khong tim thay token phat (trang doi cau truc, can cap nhat script)");
+
+    return Response.success([
+        {
+            title: "Mặc định",
+            data: JSON.stringify({ slug: slug, t: t, n: n, page: url })
+        }
+    ]);
 }

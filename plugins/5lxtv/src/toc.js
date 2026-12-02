@@ -1,46 +1,55 @@
 load('config.js');
 
-// Slug dạng "ai-hyzs-01": tiền tố "ai-hyzs", tập "01".
-// Lấy danh sách tập từ các liên kết cùng tiền tố; nếu không có, dựa vào "N 集".
+// Trang tap co san danh sach tap trong script: var EPS=[{"n":1,"s":"ai-xxx-01","h":"/videos/ai-xxx-01",...}], CUR=0
+function parseEps(html) {
+    let m = String(html).match(/EPS\s*=\s*(\[[\s\S]*?\])\s*,\s*CUR\s*=/);
+    if (!m) return [];
+    try {
+        return JSON.parse(m[1]);
+    } catch (e) {
+        return [];
+    }
+}
+
 function execute(url) {
     url = normalizeUrl(url);
-    let slug = slugFromUrl(url);
-    let m = slug.match(/^(.*?)-(\d+)$/);
-    let prefix = m ? m[1] : slug;
-    let width = m ? m[2].length : 2;
-
-    let response = fetch(url);
-    if (!response.ok) return Response.error("HTTP " + response.status);
-    let doc = response.html();
-
-    let found = {};
-    doc.select("a[href^=/videos/]").forEach(function (a) {
-        let s = slugFromUrl(a.attr("href"));
-        let mm = s.match(/^(.*?)-(\d+)$/);
-        if (mm && mm[1] === prefix) found[parseInt(mm[2], 10)] = s;
-    });
-
-    let nums = Object.keys(found).map(function (k) { return parseInt(k, 10); });
-    let total = 0;
-    let t = String(doc.text()).match(/(\d+)\s*集/);
-    if (t) total = parseInt(t[1], 10);
-
-    let max = nums.length ? Math.max.apply(null, nums) : 0;
-    if (total > max) max = total;
-    if (!m || max < 1) max = 1;
+    let response = http(url);
+    if (!response.ok) return Response.error("HTTP " + response.status + " (" + url + ")");
+    let html = String(response.text());
 
     let toc = [];
-    for (let i = 1; i <= max; i++) {
-        let n = String(i);
-        while (n.length < width) n = "0" + n;
-        let s = found[i] || (prefix + "-" + n);
+    let eps = parseEps(html);
+    eps.forEach(function (e) {
+        if (!e || !e.h) return;
         toc.push({
-            name: "Tập " + i,
-            url: BASE_URL + "/videos/" + s,
+            name: "Tập " + e.n,
+            url: BASE_URL + e.h,
             description: "",
             lock: false,
             pay: false
         });
+    });
+
+    if (toc.length === 0) {
+        // Du phong: cac nut chon tap
+        let doc = Html.parse(html);
+        let seen = {};
+        doc.select("#aio-chips a[href^=/videos/]").forEach(function (a, i) {
+            let h = String(a.attr("href"));
+            if (seen[h]) return;
+            seen[h] = true;
+            toc.push({
+                name: "Tập " + (i + 1),
+                url: BASE_URL + h,
+                description: "",
+                lock: false,
+                pay: false
+            });
+        });
+    }
+
+    if (toc.length === 0) {
+        toc.push({ name: "Tập 1", url: url, description: "", lock: false, pay: false });
     }
     return Response.success(toc);
 }

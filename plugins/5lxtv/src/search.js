@@ -10,7 +10,7 @@ function execute(query, page) {
         url = BASE_URL + "/search?q=" + encodeURIComponent(query);
     }
 
-    let response = fetch(url);
+    let response = http(url);
     if (!response.ok) return Response.error("HTTP " + response.status);
     let doc = response.html();
 

@@ -1,32 +1,29 @@
 load('config.js');
 
-function isMedia(u) {
-    return /^https?:\/\//i.test(u) && /\.(m3u8|mp4|webm|mkv|m4v)(\?|#|$)/i.test(u);
-}
-
 function execute(data) {
     data = String(data || "").trim();
-    if (!data) return Response.error("Không có link phát");
+    if (!data) return Response.error("Khong co du lieu phat");
 
-    let stream = data;
-    let page = BASE_URL + "/";
-    if (data.charAt(0) === "{") {
-        try {
-            let p = JSON.parse(data);
-            stream = String(p.url || "");
-            if (p.page) page = String(p.page);
-        } catch (e) {
-            return Response.error("Dữ liệu track không hợp lệ");
+    let p;
+    try {
+        p = JSON.parse(data);
+    } catch (e) {
+        return Response.error("Du lieu track khong hop le");
+    }
+    if (!p.slug || !p.t || !p.n) return Response.error("Thieu slug/token");
+
+    // &hls=1 la che do 'HLS goc' cua site: URL tra thang playlist m3u8 de player tu tai
+    let stream = BASE_URL + "/api/play/" + encodeURIComponent(p.slug) +
+        "?t=" + encodeURIComponent(p.t) + "&n=" + encodeURIComponent(p.n) + "&hls=1";
+
+    return Response.success({
+        type: "native",
+        data: stream,
+        mimeType: "application/x-mpegURL",
+        headers: {
+            "User-Agent": UserAgent.chrome(),
+            "Referer": p.page || (BASE_URL + "/"),
+            "Origin": BASE_URL
         }
-    }
-    if (!stream) return Response.error("Không có link phát");
-
-    let headers = { "User-Agent": UserAgent.chrome(), "Referer": page };
-
-    if (isMedia(stream)) {
-        let mime = /\.m3u8(\?|#|$)/i.test(stream) ? "application/x-mpegURL" : "video/mp4";
-        return Response.success({ type: "native", data: stream, mimeType: mime, headers: headers });
-    }
-
-    return Response.success({ type: "auto", data: stream, headers: headers });
+    });
 }

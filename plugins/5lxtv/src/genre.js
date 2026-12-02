@@ -12,7 +12,7 @@ function execute() {
         { title: "AV nội địa", input: "/exclusive", script: "list.js" }
     ];
 
-    let response = fetch(BASE_URL + "/ai-drama");
+    let response = http(BASE_URL + "/ai-drama");
     if (!response.ok) return Response.success(genres);
     let doc = response.html();
 

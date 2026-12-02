@@ -6,6 +6,19 @@ try {
 } catch (error) {
 }
 
+// Moi request deu gia lap trinh duyet (site co the tra 404/403 cho client la)
+function http(url, extra) {
+    let headers = {
+        "User-Agent": UserAgent.chrome(),
+        "Referer": BASE_URL + "/",
+        "Accept-Language": "zh-TW,zh;q=0.9,vi;q=0.8,en;q=0.7"
+    };
+    if (extra) {
+        for (let k in extra) headers[k] = extra[k];
+    }
+    return fetch(url, { headers: headers, timeout: 30000 });
+}
+
 function normalizeUrl(url) {
     let value = String(url || "").trim();
     if (!value) return BASE_URL + "/";

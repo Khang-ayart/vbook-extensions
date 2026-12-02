@@ -9,7 +9,7 @@ function execute(query, page) {
         url = value ? normalizeUrl(value) : BASE_URL + "/ai-drama";
     }
 
-    let response = fetch(url);
+    let response = http(url);
     if (!response.ok) return Response.error("HTTP " + response.status);
     let doc = response.html();
 
