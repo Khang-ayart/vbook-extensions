@@ -5,6 +5,19 @@
   },
   "data": [
     {
+      "name": "5lxtv",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://5lxtv.com",
+      "description": "Xem video, phim ngan nguoi lon tu 5lxtv.com (18+).",
+      "locale": "zh_TW",
+      "regexp": "^(https?://)?(www\\.)?5lxtv\\.com/videos/[^\\s]+$",
+      "type": "video",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/5lxtv.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/5lxtv/icon.png"
+    },
+    {
       "name": "App Truyen Chu",
       "author": "RyoK",
       "version": 8,
