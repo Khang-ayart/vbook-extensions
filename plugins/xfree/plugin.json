@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "name": "XFree",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://www.xfree.com",
+    "description": "xfree.com (18+) - video ngan: thinh hanh, playlist, the, kenh, tim kiem.",
+    "locale": "en_US",
+    "regexp": "^(https?://)?(www\\.)?xfree\\.com/video\\?id=\\d+.*$",
+    "type": "video",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Ten mien",
+      "subtitle": "Doi khi xfree doi ten mien",
+      "default": "https://www.xfree.com",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}
