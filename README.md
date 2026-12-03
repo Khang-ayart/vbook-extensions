@@ -18,4 +18,3 @@ Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi 
 - `truyencogiaothaox`: truyencogiaothaox.net
 - `xtruyen`: xtruyen.vn
 - `apptruyenchu`: apptruyenchu.app
-- `5lxtv`: 5lxtv.com (video, 18+, chua kiem chung phan link phat)
