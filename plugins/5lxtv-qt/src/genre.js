@@ -17,16 +17,17 @@ function execute() {
     let doc = response.html();
 
     let seen = {};
+    let tags = [];
     doc.select("a[href^=/ai-drama?t=]").forEach(function (a) {
         let href = String(a.attr("href") || "");
         let title = a.text().trim();
         if (!href || !title || seen[href]) return;
         seen[href] = true;
-        genres.push({
-            title: "Phim ngắn: " + title,
-            input: href,
-            script: "list.js"
-        });
+        tags.push({ title: title, input: href });
+    });
+    let vi = translateTexts(tags.map(function (t) { return t.title; }));
+    tags.forEach(function (t, i) {
+        genres.push({ title: "Phim ngắn: " + vi[i], input: t.input, script: "list.js" });
     });
 
     return Response.success(genres);

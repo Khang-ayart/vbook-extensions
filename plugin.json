@@ -7,9 +7,9 @@
     {
       "name": "5lxtv QT",
       "author": "RyoK",
-      "version": 1,
+      "version": 2,
       "source": "https://5lxtv.com",
-      "description": "5lxtv.com (18+) - ban dich tieu de ngoai danh sach sang tieng Viet, noi dung giu nguyen.",
+      "description": "5lxtv.com (18+) - dich tieu de, gioi thieu va the sang tieng Viet (Google + du phong Han Viet).",
       "locale": "zh_TW",
       "regexp": "^(https?://)?(www\\.)?5lxtv\\.com/videos/[^\\s]+$",
       "type": "video",

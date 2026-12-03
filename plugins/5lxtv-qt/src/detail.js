@@ -46,6 +46,12 @@ function execute(url) {
         genres.push({ title: title, input: href, script: "list.js" });
     });
 
+    // Dich ten, gioi thieu va the (noi dung phim khong dich)
+    let tr = translateTexts([name, description].concat(genres.map(function (g) { return g.title; })));
+    name = tr[0];
+    description = tr[1];
+    genres.forEach(function (g, i) { g.title = tr[i + 2]; });
+
     return Response.success({
         name: name,
         cover: cover,

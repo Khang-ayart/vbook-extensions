@@ -82,6 +82,9 @@ function parseList(doc) {
             if (!eps && /^\d+\s*集$/.test(t)) eps = t;
         });
         let status = a.select(".aio-st").text().trim();
+        eps = eps.replace(/\s*集$/, " tập");
+        if (/已完[結结]/.test(status)) status = "Hoàn thành";
+        else if (/更新中/.test(status)) status = "Đang cập nhật";
         let tag = eps;
         if (status) tag = tag ? tag + " | " + status : status;
 
@@ -96,25 +99,100 @@ function parseList(doc) {
     return items;
 }
 
-// Dich tieu de ngoai (Trung -> Viet) bang mot request gop; loi thi giu nguyen goc
-function translateTitles(items) {
+// ---------- DICH (Google) + du phong Han Viet ----------
+let _phienam = null;
+function hanVietFallback(s) {
+    if (!/[\u4e00-\u9fff]/.test(s)) return s;
+    if (!_phienam) {
+        try {
+            load('phienam.js');
+            _phienam = PHIENAM;
+        } catch (e) {
+            _phienam = {};
+        }
+    }
+    return s.replace(/[\u4e00-\u9fff]+/g, function (run) {
+        let words = [];
+        for (let i = 0; i < run.length; i++) {
+            let w = _phienam[run.charAt(i)];
+            if (w) words.push(w.charAt(0).toUpperCase() + w.substring(1));
+        }
+        return words.length ? words.join(" ") : run;
+    });
+}
+
+function googleLines(lines) {
+    let url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q="
+        + encodeURIComponent(lines.join("\n"));
+    let res = fetch(url, { headers: { "User-Agent": UserAgent.chrome() }, timeout: 20000 });
+    if (!res.ok) return null;
+    let segs = res.json()[0] || [];
+    let out = segs.map(function (s) { return s[0] || ""; }).join("").split("\n");
+    while (out.length > lines.length && !String(out[out.length - 1]).trim()) out.pop();
+    return out.length === lines.length ? out : null;
+}
+
+// Dich mang chuoi Trung -> Viet. Loi thi giu nguyen goc. Chuoi dai duoc cat theo cau.
+function translateTexts(texts) {
+    let result = texts.slice();
     try {
-        let names = items.map(function (i) { return String(i.name).replace(/[\r\n]+/g, " "); });
-        if (!names.length) return items;
-        let url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q="
-            + encodeURIComponent(names.join("\n"));
-        let res = fetch(url, { headers: { "User-Agent": UserAgent.chrome() }, timeout: 20000 });
-        if (!res.ok) return items;
-        let segs = res.json()[0] || [];
-        let out = segs.map(function (s) { return s[0] || ""; }).join("").split("\n");
-        out = out.filter(function (s, idx) { return idx < names.length || s.trim(); });
-        if (out.length !== names.length) return items;
-        items.forEach(function (it, idx) {
-            let t = String(out[idx] || "").trim();
-            if (t) it.name = t;
+        let units = [];
+        texts.forEach(function (t, ti) {
+            t = String(t || "").replace(/[\r\n]+/g, " ").trim();
+            if (!t || !/[\u3400-\u9fff\u3040-\u30ff]/.test(t)) return;
+            let parts = t.match(/[^。！？!?；;]+[。！？!?；;]?/g) || [t];
+            let cur = "";
+            parts.forEach(function (p) {
+                if (cur && (cur + p).length > 500) { units.push({ ti: ti, s: cur }); cur = ""; }
+                cur += p;
+            });
+            if (cur) units.push({ ti: ti, s: cur });
         });
+        if (!units.length) return result;
+
+        let batches = [];
+        let batch = [];
+        let size = 0;
+        units.forEach(function (u) {
+            if (batch.length && size + u.s.length > 700) { batches.push(batch); batch = []; size = 0; }
+            batch.push(u);
+            size += u.s.length;
+        });
+        if (batch.length) batches.push(batch);
+
+        let acc = {};
+        batches.forEach(function (b) {
+            let lines = b.map(function (u) { return u.s; });
+            let out = null;
+            try { out = googleLines(lines); } catch (e) { out = null; }
+            if (!out) {
+                out = lines.slice(0, 25).map(function (l) {
+                    try { return (googleLines([l]) || [l])[0]; } catch (e) { return l; }
+                });
+                while (out.length < lines.length) out.push(lines[out.length]);
+            }
+            b.forEach(function (u, i) {
+                acc[u.ti] = (acc[u.ti] || "") + String(out[i] || u.s).trim() + " ";
+            });
+        });
+        for (let k in acc) {
+            let t = acc[k].trim();
+            if (t) result[k] = hanVietFallback(t);
+        }
     } catch (e) {
     }
+    return result;
+}
+
+function translateTitles(items) {
+    let names = items.map(function (i) { return i.name; });
+    let descs = items.map(function (i) { return i.description || ""; });
+    let n = translateTexts(names);
+    let d = translateTexts(descs);
+    items.forEach(function (it, i) {
+        it.name = n[i];
+        if (it.description) it.description = d[i];
+    });
     return items;
 }
 
