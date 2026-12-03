@@ -17,4 +17,5 @@ Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi 
 ## Plugin hiện có
 - `truyencogiaothaox`: truyencogiaothaox.net
 - `xtruyen`: xtruyen.vn
+- `5lxtv-qt`: 5lxtv.com (video, 18+, tieu de ngoai da dich sang tieng Viet)
 - `apptruyenchu`: apptruyenchu.app

@@ -5,6 +5,19 @@
   },
   "data": [
     {
+      "name": "5lxtv QT",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://5lxtv.com",
+      "description": "5lxtv.com (18+) - ban dich tieu de ngoai danh sach sang tieng Viet, noi dung giu nguyen.",
+      "locale": "zh_TW",
+      "regexp": "^(https?://)?(www\\.)?5lxtv\\.com/videos/[^\\s]+$",
+      "type": "video",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/5lxtv-qt.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/5lxtv-qt/icon.png"
+    },
+    {
       "name": "App Truyen Chu",
       "author": "RyoK",
       "version": 8,
