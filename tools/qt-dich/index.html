@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QT Dịch</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1d1b;--mut:#6b6a65;--line:#e2e0d8;--acc:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#eceae4;--mut:#9a988f;--line:#33322f;--acc:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 12px}h1 span{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+textarea{width:100%;min-height:150px;border:0;outline:0;resize:vertical;background:transparent;color:inherit;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+#out{white-space:pre-wrap;min-height:100px}.m{color:var(--mut);font-size:13px}
+#hist div{padding:8px 0;border-top:1px solid var(--line);cursor:pointer}#hist div:first-child{border:0}
+</style></head><body><main>
+<h1>QT <span>Dịch</span></h1>
+<div class="card"><textarea id="in" placeholder="Dán văn bản cần dịch (Trung, Anh, Nhật...)"></textarea>
+<div class="row"><select id="sl"><option value="auto">Tự nhận ngôn ngữ</option><option value="zh-TW">Trung phồn thể</option><option value="zh-CN">Trung giản thể</option><option value="en">Anh</option><option value="ja">Nhật</option><option value="ko">Hàn</option></select>
+<span>→</span><select id="tl"><option value="vi">Việt</option><option value="en">Anh</option><option value="zh-CN">Trung giản thể</option></select>
+<button class="p" id="go">Dịch</button><button id="clr">Xoá</button></div></div>
+<div class="card"><div id="out" class="m">Bản dịch hiện ở đây.</div>
+<div class="row"><button id="cp">Sao chép</button><span id="st" class="m"></span></div></div>
+<div class="card"><div class="m">Lịch sử gần đây (chạm để mở lại)</div><div id="hist"></div></div>
+<script>
+const $=i=>document.getElementById(i);
+const H=()=>{try{return JSON.parse(localStorage.getItem('qt_hist')||'[]')}catch(e){return[]}};
+function saveH(a){try{localStorage.setItem('qt_hist',JSON.stringify(a.slice(0,15)))}catch(e){}}
+function renderH(){const h=H();$('hist').innerHTML='';h.forEach(x=>{const d=document.createElement('div');d.textContent=x.s.slice(0,60);d.onclick=()=>{$('in').value=x.s;$('out').textContent=x.t};$('hist').appendChild(d)})}
+// Chia đoạn <= 1500 ký tự theo dòng để không vượt giới hạn URL
+function chunks(s){const out=[];let cur='';for(const l of s.split('\n')){if((cur+l).length>1500&&cur){out.push(cur);cur=''}cur+=l+'\n'}if(cur)out.push(cur);return out}
+async function one(q,sl,tl){const u='https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl='+sl+'&tl='+tl+'&q='+encodeURIComponent(q);
+const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j[0].map(x=>x[0]||'').join('')}
+async function run(){const s=$('in').value.trim();if(!s)return;$('st').textContent='Đang dịch...';
+try{let t='';for(const c of chunks(s))t+=await one(c,$('sl').value,$('tl').value);t=t.trim();$('out').textContent=t;$('st').textContent='Xong';
+const h=H().filter(x=>x.s!==s);h.unshift({s,t});saveH(h);renderH()}catch(e){$('st').textContent='Lỗi: '+e.message}}
+$('go').onclick=run;$('clr').onclick=()=>{$('in').value='';$('out').textContent=''};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('st').textContent='Đã chép'}catch(e){$('st').textContent='Không chép được'}};
+renderH();
+</script></main></body></html>
