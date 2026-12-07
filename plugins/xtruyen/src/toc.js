@@ -63,6 +63,17 @@ function fromLatest(html, url) {
     for (var n = 1; n <= max; n++) out.push({name: "Chương " + n, url: url + "chuong-" + n + "/", host: SITE});
     return out;
 }
+function findId(html) {
+    return html.match(/id=["']manga-chapters-holder["'][^>]*data-id=["'](\d+)/) || html.match(/["']manga_id["']\s*:\s*["'](\d+)/);
+}
+function browserHtml(url) {
+    try {
+        var b = Engine.newBrowser();
+        var d = b.launch(url, 10000);
+        b.close();
+        return d ? String(d.html()) : "";
+    } catch (e) { return ""; }
+}
 function execute(url) {
     url = String(url).split("#")[0].split("?")[0];
     if (url.charAt(url.length - 1) != "/") url += "/";
@@ -71,7 +82,11 @@ function execute(url) {
         var doc = getHtml(url);
         html = String(doc.html());
         step = "tìm mã truyện";
-        var m = html.match(/id=["']manga-chapters-holder["'][^>]*data-id=["'](\d+)/) || html.match(/["']manga_id["']\s*:\s*["'](\d+)/);
+        var m = findId(html);
+        if (!m) {
+            var h2 = browserHtml(url);
+            if (findId(h2)) { html = h2; m = findId(h2); }
+        }
         if (!m) {
             var t = html.match(/<title>([^<]*)/);
             throw "không thấy mã (trang: " + (t ? t[1] : html.length + " ký tự") + ")";

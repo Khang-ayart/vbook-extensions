@@ -7,7 +7,7 @@ function execute(url) {
     let desc = doc.select(".summary__content, .description-summary").first();
     let genres = [];
     doc.select(".genres-content a").forEach(a => {
-        genres.push({title: a.text(), input: abs(a.attr("href")) + "?m_orderby=views", script: "genre.js"});
+        genres.push({title: a.text(), input: abs(a.attr("href")) + "?m_orderby=views", script: "gen.js"});
     });
     let ongoing = true;
     doc.select(".post-content_item").forEach(i => {

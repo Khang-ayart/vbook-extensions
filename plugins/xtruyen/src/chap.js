@@ -15,9 +15,10 @@ function execute(url) {
             let b = Engine.newBrowser();
             let d = b.launch(url, 10000);
             b.close();
-            if (d) { let h2 = clean(d); if (h2 && h2.length > (html ? html.length : 0)) html = h2; }
+            if (d) { let h2 = clean(d); if (h2 && h2.length > (html ? html.length : 0)) { html = h2; let e2 = d.select("#chapter-reading-content").first(); preview = !!e2 && e2.attr("data-seo-preview") == "1"; } }
         } catch (e) {}
     }
     if (!html) return Response.error("Không đọc được nội dung chương.");
+    if (preview) html = "<p>[Chỉ tải được đoạn xem trước, hãy mở Trang nguồn rồi tải lại chương]</p>" + html;
     return Response.success(html);
 }
