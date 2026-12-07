@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "XPINK",
+    "author": "RyoK",
+    "version": 13,
+    "source": "https://xpink-video.com",
+    "regexp": "xpink-video\\.com/v/\\d+",
+    "description": "XPINK - xep hang video X (Twitter) 18+, phat truc tiep file mp4",
+    "locale": "en_US",
+    "language": "javascript",
+    "type": "video",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "detail": "detail.js",
+    "suggest": "suggest.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js",
+    "search": "search.js"
+  }
+}

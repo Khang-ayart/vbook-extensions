@@ -31,6 +31,19 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/apptruyenchu/icon.png"
     },
     {
+      "name": "Phim AI Hot",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://phimai.online",
+      "regexp": "^https?://phimai\\.online/phim/[A-Za-z0-9_-]{11}/?$",
+      "description": "Xem phim AI hot trên YouTube, gom sẵn theo thể loại (phimai.online)",
+      "locale": "vi_VN",
+      "type": "video",
+      "nsfw": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/phimai-online.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/phimai-online/icon.png"
+    },
+    {
       "name": "Salty Vixen",
       "author": "RyoK",
       "version": 3,
@@ -68,6 +81,20 @@
       "nsfw": true,
       "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/xfree.zip",
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/xfree/icon.png"
+    },
+    {
+      "name": "XPINK",
+      "author": "RyoK",
+      "version": 13,
+      "source": "https://xpink-video.com",
+      "regexp": "xpink-video\\.com/v/\\d+",
+      "description": "XPINK - xep hang video X (Twitter) 18+, phat truc tiep file mp4",
+      "locale": "en_US",
+      "language": "javascript",
+      "type": "video",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/xpink.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/xpink/icon.png"
     },
     {
       "name": "Xtruyen",

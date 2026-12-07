@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Phim AI Hot",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://phimai.online",
+    "regexp": "^https?://phimai\\.online/phim/[A-Za-z0-9_-]{11}/?$",
+    "description": "Xem phim AI hot trên YouTube, gom sẵn theo thể loại (phimai.online)",
+    "locale": "vi_VN",
+    "type": "video",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  }
+}

@@ -20,3 +20,5 @@ Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi 
 - `5lxtv-qt`: 5lxtv.com (video, 18+, tieu de ngoai da dich sang tieng Viet)
 - `apptruyenchu`: apptruyenchu.app
 - `xfree`: xfree.com (video ngan, 18+)
+- `xpink`: xpink-video.com (video X/Twitter, 18+)
+- `phimai-online`: phimai.online (phim AI tren YouTube)
