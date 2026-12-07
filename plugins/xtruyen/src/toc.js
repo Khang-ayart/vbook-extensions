@@ -63,8 +63,24 @@ function fromLatest(html, url) {
     for (var n = 1; n <= max; n++) out.push({name: "Chương " + n, url: url + "chuong-" + n + "/", host: SITE});
     return out;
 }
+// Mã truyện xuất hiện ở nhiều chỗ trên trang, thử lần lượt
 function findId(html) {
-    return html.match(/id=["']manga-chapters-holder["'][^>]*data-id=["'](\d+)/) || html.match(/["']manga_id["']\s*:\s*["'](\d+)/);
+    var patterns = [
+        /id=["']manga-chapters-holder["'][^>]*data-id=["'](\d+)/,
+        /data-id=["'](\d+)["'][^>]*id=["']manga-chapters-holder["']/,
+        /manga_id["']?\s*[:=]\s*["']?(\d+)/,
+        /class=["']rating-post-id["'][^>]*value=["'](\d+)/,
+        /data-action=["']bookmark["'][^>]*data-post=["'](\d+)/,
+        /\bpostid-(\d+)/,
+        /id=["']manga-item-(\d+)["'][^>]*class=["'][^"']*summary/,
+        /[?&]p=(\d+)["'][^>]*rel=["']shortlink/,
+        /comment_post_ID["'][^>]*value=["'](\d+)/
+    ];
+    for (var i = 0; i < patterns.length; i++) {
+        var m = html.match(patterns[i]);
+        if (m) return m;
+    }
+    return null;
 }
 function browserHtml(url) {
     try {
@@ -88,8 +104,8 @@ function execute(url) {
             if (findId(h2)) { html = h2; m = findId(h2); }
         }
         if (!m) {
-            var t = html.match(/<title>([^<]*)/);
-            throw "không thấy mã (trang: " + (t ? t[1] : html.length + " ký tự") + ")";
+            throw "không thấy mã (" + html.length + " ký tự, khung chương: " + (html.indexOf("manga-chapters-holder") >= 0 ? "có" : "không")
+                + ", data-id: " + (html.indexOf("data-id") >= 0 ? "có" : "không") + ")";
         }
         step = "gọi API chương";
         var list = fromApi(m[1], url);
