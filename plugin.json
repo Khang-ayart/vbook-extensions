@@ -85,7 +85,7 @@
     {
       "name": "Xtruyen",
       "author": "RyoK",
-      "version": 7,
+      "version": 8,
       "source": "https://xtruyen.vn",
       "regexp": "(https?://)?(www\\.)?xtruyen\\.vn/truyen/.+",
       "description": "Đọc truyện chữ từ xtruyen.vn",
