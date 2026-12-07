@@ -7,7 +7,6 @@
     "regexp": "xpink-video\\.com/v/\\d+",
     "description": "XPINK - xep hang video X (Twitter) 18+, phat truc tiep file mp4",
     "locale": "en_US",
-    "language": "javascript",
     "type": "video",
     "nsfw": true
   },

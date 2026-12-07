@@ -15,7 +15,12 @@ for name in sorted(os.listdir(os.path.join(root, "plugins"))):
     pj = os.path.join(pdir, "plugin.json")
     if not os.path.isfile(pj):
         continue
-    meta = json.load(open(pj, encoding="utf-8"))["metadata"]
+    pdata = json.load(open(pj, encoding="utf-8"))
+    meta = pdata["metadata"]
+    # Kiem tra file script khai bao trong plugin.json co du trong src/ truoc khi nen
+    srcdir = os.path.join(pdir, "src")
+    for key, fname in pdata.get("script", {}).items():
+        assert os.path.isfile(os.path.join(srcdir, fname)), "%s: script '%s' -> thieu src/%s" % (name, key, fname)
     zpath = os.path.join(root, "dist", name + ".zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(pj, "plugin.json")
