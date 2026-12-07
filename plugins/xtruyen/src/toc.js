@@ -82,14 +82,6 @@ function findId(html) {
     }
     return null;
 }
-function browserHtml(url) {
-    try {
-        var b = Engine.newBrowser();
-        var d = b.launch(url, 10000);
-        b.close();
-        return d ? String(d.html()) : "";
-    } catch (e) { return ""; }
-}
 function execute(url) {
     url = String(url).split("#")[0].split("?")[0];
     if (url.charAt(url.length - 1) != "/") url += "/";
@@ -99,10 +91,6 @@ function execute(url) {
         html = String(doc.html());
         step = "tìm mã truyện";
         var m = findId(html);
-        if (!m) {
-            var h2 = browserHtml(url);
-            if (findId(h2)) { html = h2; m = findId(h2); }
-        }
         if (!m) {
             throw "không thấy mã (" + html.length + " ký tự, khung chương: " + (html.indexOf("manga-chapters-holder") >= 0 ? "có" : "không")
                 + ", data-id: " + (html.indexOf("data-id") >= 0 ? "có" : "không") + ")";
@@ -115,8 +103,6 @@ function execute(url) {
         note = step + ": " + e;
     }
     var backup = fromLatest(html, url);
-    if (backup.length == 0) backup = [{name: "", url: url, host: SITE}];
-    // vBook không hiện nội dung Response.error nên ghi lý do vào tên mục đầu
-    backup[0].name = (backup[0].name + " [LỖI " + note + "]").trim();
+    if (backup.length == 0) return Response.error("Không lấy được mục lục. " + note);
     return Response.success(backup);
 }
