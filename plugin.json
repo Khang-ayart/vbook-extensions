@@ -57,6 +57,19 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/truyencogiaothaox/icon.png"
     },
     {
+      "name": "TruyenDichVIP (muc luc)",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://www.truyendichvip.live",
+      "regexp": "^(https?://)?(www\\.)?truyendichvip\\.live/[a-z0-9-]+-\\d+\\.html$",
+      "description": "Tim va xem thong tin, muc luc truyen tren truyendichvip.live. Khong tai noi dung chuong, doc tren web/app cua trang.",
+      "locale": "vi_VN",
+      "type": "novel",
+      "nsfw": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/truyendichvip.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/truyendichvip/icon.png"
+    },
+    {
       "name": "XFree",
       "author": "RyoK",
       "version": 1,
