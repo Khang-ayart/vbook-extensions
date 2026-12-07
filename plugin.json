@@ -5,19 +5,6 @@
   },
   "data": [
     {
-      "name": "5lxtv QT",
-      "author": "RyoK",
-      "version": 2,
-      "source": "https://5lxtv.com",
-      "description": "5lxtv.com (18+) - dich tieu de, gioi thieu va the sang tieng Viet (Google + du phong Han Viet).",
-      "locale": "zh_TW",
-      "regexp": "^(https?://)?(www\\.)?5lxtv\\.com/videos/[^\\s]+$",
-      "type": "video",
-      "nsfw": true,
-      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/5lxtv-qt.zip",
-      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/5lxtv-qt/icon.png"
-    },
-    {
       "name": "App Truyen Chu",
       "author": "RyoK",
       "version": 8,
