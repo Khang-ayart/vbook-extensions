@@ -21,3 +21,4 @@ Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi 
 - `xfree`: xfree.com (video ngan, 18+)
 - `xpink`: xpink-video.com (video X/Twitter, 18+)
 - `phimai-online`: phimai.online (phim AI tren YouTube)
+- `hoitruyenchu`: hoitruyenchu.org (chi chuong mien phi)

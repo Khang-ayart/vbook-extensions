@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Hoi Truyen Chu",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://hoitruyenchu.org",
+    "regexp": "^https?://(www\\.)?hoitruyenchu\\.org/(?!(the-loai|bai-viet|tim-kiem|truyen-chu-hay|ban-quyen|bao-mat|dieu-khoan-dich-vu)(/|$))[a-z0-9-]+/?$",
+    "description": "Đọc chương miễn phí trên hoitruyenchu.org",
+    "locale": "vi_VN",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "page": "page.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  }
+}
