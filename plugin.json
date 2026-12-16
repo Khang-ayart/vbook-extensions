@@ -31,6 +31,19 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/hoitruyenchu/icon.png"
     },
     {
+      "name": "Hsex TV",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://hsex.icu",
+      "regexp": "^(https?://)?([a-z0-9-]+\\.)?hsex\\.[a-z]+/video-\\d+\\.htm",
+      "description": "Hsex TV (haose TV) - video 18+, phat HLS truc tiep",
+      "locale": "zh_CN",
+      "type": "video",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/hsextv.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/hsextv/icon.png"
+    },
+    {
       "name": "Phim AI Hot",
       "author": "RyoK",
       "version": 1,

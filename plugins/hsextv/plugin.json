@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "Hsex TV",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://hsex.icu",
+    "regexp": "^(https?://)?([a-z0-9-]+\\.)?hsex\\.[a-z]+/video-\\d+\\.htm",
+    "description": "Hsex TV (haose TV) - video 18+, phat HLS truc tiep",
+    "locale": "zh_CN",
+    "type": "video",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  }
+}
