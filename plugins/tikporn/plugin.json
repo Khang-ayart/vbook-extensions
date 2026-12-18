@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "name": "TikPorn",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://tikporn.co",
+    "description": "tikporn.co (18+) - clip doc ngan (RedGIFs): thinh hanh, chuyen muc, kenh, tim kiem.",
+    "locale": "en_US",
+    "regexp": "^(https?://)?(www\\.)?tikporn\\.co/clip/[A-Za-z0-9]+.*$",
+    "type": "video",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Ten mien",
+      "subtitle": "Doi khi site doi ten mien",
+      "default": "https://tikporn.co",
+      "mode": "input",
+      "format": "text"
+    },
+    "COOKIE": {
+      "title": "Cookie",
+      "subtitle": "De trong de dung cookie mac dinh (tp_age, tp_cc...)",
+      "default": "",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}
