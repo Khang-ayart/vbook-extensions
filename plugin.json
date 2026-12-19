@@ -20,7 +20,7 @@
     {
       "name": "EverAI TTS",
       "author": "RyoK",
-      "version": 1,
+      "version": 2,
       "source": "https://everai.vn",
       "description": "Đọc truyện bằng giọng EverAI (tiếng Việt, Anh, Trung, Nhật, Hàn...). Cần API key tạo tại everai.vn/api.",
       "locale": "vi_VN",

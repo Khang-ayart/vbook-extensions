@@ -2,7 +2,7 @@
   "metadata": {
     "name": "EverAI TTS",
     "author": "RyoK",
-    "version": 1,
+    "version": 2,
     "source": "https://everai.vn",
     "description": "Đọc truyện bằng giọng EverAI (tiếng Việt, Anh, Trung, Nhật, Hàn...). Cần API key tạo tại everai.vn/api.",
     "locale": "vi_VN",
@@ -31,8 +31,8 @@
       "default": "everai-v1.6",
       "mode": "input"
     },
-    "preload_size": 3,
+    "preload_size": 1,
     "preload_parallel": true,
-    "max_length": 300
+    "max_length": 1000
   }
 }
