@@ -137,6 +137,12 @@ function synthesize(text, voiceId, key) {
   // 1) Gửi yêu cầu
   var res = fetch(BASE, { method: "POST", headers: headers, body: JSON.stringify(body) });
   var j = parseJson(res);
+  // Model không hợp lệ với giọng này -> thử lại không gửi model_id (dùng mặc định của EverAI)
+  if (body.model_id && (!res.ok || !j || j.status !== 1) && j && /model/i.test("" + j.error_message)) {
+    delete body.model_id;
+    res = fetch(BASE, { method: "POST", headers: headers, body: JSON.stringify(body) });
+    j = parseJson(res);
+  }
   if (!res.ok || !j || j.status !== 1 || !j.result || !j.result.request_id) {
     return { ok: false, error: describeError(j, res, len) };
   }
