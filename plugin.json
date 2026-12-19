@@ -18,6 +18,20 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/apptruyenchu/icon.png"
     },
     {
+      "name": "EverAI TTS",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://everai.vn",
+      "description": "Đọc truyện bằng giọng EverAI (tiếng Việt, Anh, Trung, Nhật, Hàn...). Cần API key tạo tại everai.vn/api.",
+      "locale": "vi_VN",
+      "regexp": "",
+      "type": "tts",
+      "nsfw": false,
+      "encrypt": false,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/everai-tts.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/everai-tts/icon.png"
+    },
+    {
       "name": "Hoi Truyen Chu",
       "author": "RyoK",
       "version": 1,

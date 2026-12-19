@@ -24,3 +24,4 @@ Khi sửa plugin, nhớ tăng `version` trong `plugins/<ten>/plugin.json` rồi 
 - `hsextv`: hsex.icu (video 18+, HLS)
 - `hoitruyenchu`: hoitruyenchu.org (chi chuong mien phi)
 - `tikporn`: tikporn.co (clip doc ngan 18+, RedGIFs)
+- `everai-tts`: EverAI TTS (doc truyen bang giong EverAI, can API key tai everai.vn/api)
