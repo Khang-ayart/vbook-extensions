@@ -32,6 +32,19 @@
       "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/everai-tts/icon.png"
     },
     {
+      "name": "FanXXX",
+      "author": "RyoK",
+      "version": 1,
+      "source": "https://fanxxx.org",
+      "description": "fanxxx.org (18+) - AV Trung Quoc: moi nhat, the loai, dien vien, tim kiem.",
+      "locale": "en_US",
+      "regexp": "^(https?://)?(www\\.)?fanxxx\\.org/(?!actors?/|categories/|category/|tag/|page/|author/|wp-)[a-z0-9_-]+/?(\\?.*)?$",
+      "type": "video",
+      "nsfw": true,
+      "path": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/dist/fanxxx.zip",
+      "icon": "https://raw.githubusercontent.com/Khang-ayart/vbook-extensions/main/plugins/fanxxx/icon.png"
+    },
+    {
       "name": "Hoi Truyen Chu",
       "author": "RyoK",
       "version": 1,

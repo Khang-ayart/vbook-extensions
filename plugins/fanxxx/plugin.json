@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "name": "FanXXX",
+    "author": "RyoK",
+    "version": 1,
+    "source": "https://fanxxx.org",
+    "description": "fanxxx.org (18+) - AV Trung Quoc: moi nhat, the loai, dien vien, tim kiem.",
+    "locale": "en_US",
+    "regexp": "^(https?://)?(www\\.)?fanxxx\\.org/(?!actors?/|categories/|category/|tag/|page/|author/|wp-)[a-z0-9_-]+/?(\\?.*)?$",
+    "type": "video",
+    "nsfw": true
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Ten mien",
+      "subtitle": "Doi khi fanxxx doi ten mien",
+      "default": "https://fanxxx.org",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}
