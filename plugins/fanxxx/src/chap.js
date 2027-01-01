@@ -1,5 +1,10 @@
 load('config.js');
 
+let DBG = [];
+function dbg(t) {
+    DBG.push(String(t).replace(/\s+/g, " ").substring(0, 160));
+}
+
 // Giai goi "eval(function(p,a,c,k,e,d){...})" (p.a.c.k.e.r) thuong gap o cac trinh phat nhung
 function unpack(src) {
     try {
@@ -65,6 +70,52 @@ function findMedia(html, origin) {
     return "";
 }
 
+// Trinh phat vidara.so: filecode = doan cuoi cua duong dan; trang nhung goi POST /api/stream
+// body {filecode, device, codecs} -> tra ve {streaming_url, title, thumbnail, subtitles, ...}
+function vidaraStream(embed) {
+    let m = embed.match(/^(https?:\/\/[^\/]+)\/(?:[a-z]+\/)*([^\/?#]+)(\?[^#]*)?/i);
+    if (!m) return "";
+    let origin = m[1], code = m[2], qs = m[3] || "";
+    if (!/vidara\./i.test(origin)) return "";
+    let api = origin + "/api/stream" + qs.replace(/([?&])filecode=[^&]*&?/g, "$1").replace(/[?&]$/, "");
+    let r = fetch(api, {
+        method: "POST",
+        headers: {
+            "User-Agent": UserAgent.chrome(),
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": embed,
+            "Origin": origin
+        },
+        body: JSON.stringify({ filecode: code, device: "android", codecs: [] }),
+        timeout: 30000
+    });
+    if (!r.ok) {
+        let t = "";
+        try { t = r.text(); } catch (e0) {}
+        dbg("api " + r.status + " " + t);
+        return "";
+    }
+    let j;
+    let raw = "";
+    try {
+        raw = String(r.text());
+        j = JSON.parse(raw);
+    } catch (e) {
+        dbg("api khong phai JSON: " + raw);
+        return "";
+    }
+    let u = j && (j.streaming_url || j.stream_url || j.url || (j.data && (j.data.streaming_url || j.data.url)));
+    if (!u) {
+        dbg("api 200 khong co link: " + raw);
+        return "";
+    }
+    u = String(u);
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    else if (u.charAt(0) === "/") u = origin + u;
+    return u;
+}
+
 // Du phong cho trinh phat chay bang JS/ma hoa (vsembed, hgcloud...): mo bang trinh duyet an cua vBook,
 // bam Play roi bat cac request m3u8/mp4 ma trinh phat tu tai.
 function browserStream(embed) {
@@ -83,6 +134,7 @@ function browserStream(embed) {
         } catch (e2) {
         }
         if (typeof list === "string") list = list.split(/\s+/);
+        dbg("browser bat " + (list ? list.length : 0) + " request: " + (list || []).slice(-4).join(" ; "));
         let mp4 = "";
         for (let i = 0; i < list.length; i++) {
             let u = String(list[i]);
@@ -91,6 +143,7 @@ function browserStream(embed) {
         }
         return mp4;
     } catch (e) {
+        dbg("browser loi: " + e);
         return "";
     } finally {
         try {
@@ -134,6 +187,7 @@ function execute(url) {
         try {
             media = vidaraStream(e);
         } catch (err) {
+            dbg("api loi: " + err);
         }
         if (!media) try {
             let r = fetch(e, {
@@ -151,6 +205,7 @@ function execute(url) {
             try {
                 media = browserStream(e);
             } catch (err) {
+                dbg("browser loi: " + err);
             }
         }
         if (media) {
@@ -162,7 +217,7 @@ function execute(url) {
     });
 
     if (!sources.length) {
-        return Response.error("Khong lay duoc link phat tu " + embeds.join(" , ") + " (host chua ho tro). Gui trang nhung cua host nay de cap nhat script.");
+        return Response.error("Khong lay duoc link phat tu " + embeds.join(" , ") + " (chua lay duoc). Chi tiet: " + (DBG.join(" | ") || "khong co") + " -- chup man hinh nay gui de cap nhat script.");
     }
     return Response.success(sources);
 }
