@@ -1,6 +1,7 @@
 load('config.js');
 
 let DBG = [];
+let BR_REF = "";
 function dbg(t) {
     DBG.push(String(t).replace(/\s+/g, " ").substring(0, 160));
 }
@@ -135,13 +136,26 @@ function browserStream(embed) {
         }
         if (typeof list === "string") list = list.split(/\s+/);
         dbg("browser bat " + (list ? list.length : 0) + " request: " + (list || []).slice(-4).join(" ; "));
-        let mp4 = "";
+        let mp4 = "", token = "", other = "";
+        let embedHost = embed.replace(/^https?:\/\/([^\/]+).*$/, "$1");
+        let staticRe = /\.(?:js|css|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|map|json|vtt|html?)(\?|$)/i;
+        let adRe = /googleapis|gstatic|googletagmanager|google-analytics|cloudflare|doubleclick|adservice|imasdk|facebook/i;
+        BR_REF = "";
         for (let i = 0; i < list.length; i++) {
             let u = String(list[i]);
+            if (!/^https?:\/\//i.test(u)) continue;
+            let host = u.replace(/^https?:\/\/([^\/]+).*$/, "$1");
+            // trang phat that (vsembed...) = goc cua request /api/ -> dung lam Referer
+            if (!BR_REF && /\/api\//.test(u) && host !== embedHost) BR_REF = u.replace(/^(https?:\/\/[^\/]+).*$/, "$1") + "/";
             if (/\.m3u8(\?|$)/i.test(u)) return u;
             if (!mp4 && /\.mp4(\?|$)/i.test(u) && !/poster|thumb|preview/i.test(u)) mp4 = u;
+            // dang /s/<ma> tren ten mien la (playlist khong co duoi file)
+            if (!token && /^https?:\/\/[^\/]+\/s\/[A-Za-z0-9_-]{8,}\/?$/.test(u) && host !== embedHost) token = u;
+            if (!other && host !== embedHost && !staticRe.test(u) && !adRe.test(u) && !/\/api\//.test(u) && /\/[A-Za-z0-9_-]{8,}(\?|$)/.test(u)) other = u;
         }
-        return mp4;
+        if (mp4) return mp4;
+        if (token) return token;
+        return other;
     } catch (e) {
         dbg("browser loi: " + e);
         return "";
@@ -184,6 +198,7 @@ function execute(url) {
     embeds.forEach(function (e, i) {
         let host = e.replace(/^https?:\/\/(?:www\.)?([^\/]+).*$/, "$1");
         let media = "";
+        BR_REF = "";
         try {
             media = vidaraStream(e);
         } catch (err) {
@@ -211,7 +226,7 @@ function execute(url) {
         if (media) {
             sources.push({
                 title: embeds.length > 1 ? "Nguồn " + (i + 1) + " (" + host + ")" : host,
-                data: JSON.stringify({ url: media, embed: e })
+                data: JSON.stringify({ url: media, embed: e, ref: BR_REF })
             });
         }
     });

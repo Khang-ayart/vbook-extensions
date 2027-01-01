@@ -11,7 +11,7 @@ function execute(data) {
     }
     if (!p.url) return Response.error("Thieu link video");
 
-    let origin = String(p.embed || BASE_URL).replace(/^(https?:\/\/[^\/]+).*$/, "$1");
+    let origin = String(p.ref || p.embed || BASE_URL).replace(/^(https?:\/\/[^\/]+).*$/, "$1");
     // vidara tra HLS (trinh phat dung blob/hls.js): chi coi la mp4 khi duoi file ro rang
     let isMp4 = /\.mp4(\?|$)/i.test(p.url);
     return Response.success({
