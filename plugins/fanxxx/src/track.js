@@ -12,10 +12,12 @@ function execute(data) {
     if (!p.url) return Response.error("Thieu link video");
 
     let origin = String(p.embed || BASE_URL).replace(/^(https?:\/\/[^\/]+).*$/, "$1");
+    // vidara tra HLS (trinh phat dung blob/hls.js): chi coi la mp4 khi duoi file ro rang
+    let isMp4 = /\.mp4(\?|$)/i.test(p.url);
     return Response.success({
-        type: /\.m3u8/i.test(p.url) ? "auto" : "native",
+        type: isMp4 ? "native" : "auto",
         data: p.url,
-        mimeType: /\.m3u8/i.test(p.url) ? "application/x-mpegURL" : "video/mp4",
+        mimeType: isMp4 ? "video/mp4" : "application/x-mpegURL",
         host: p.url.replace(/^(https?:\/\/[^\/]+).*$/, "$1"),
         headers: {
             "User-Agent": UserAgent.chrome(),

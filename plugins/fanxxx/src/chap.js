@@ -41,6 +41,40 @@ function findMedia(html) {
     return "";
 }
 
+// Trinh phat vidara.so: filecode = doan cuoi cua duong dan; trang nhung goi POST /api/stream
+// body {filecode, device, codecs} -> tra ve {streaming_url, title, thumbnail, subtitles, ...}
+function vidaraStream(embed) {
+    let m = embed.match(/^(https?:\/\/[^\/]+)\/(?:[a-z]+\/)*([^\/?#]+)(\?[^#]*)?/i);
+    if (!m) return "";
+    let origin = m[1], code = m[2], qs = m[3] || "";
+    let api = origin + "/api/stream" + qs.replace(/([?&])filecode=[^&]*&?/g, "$1").replace(/[?&]$/, "");
+    let r = fetch(api, {
+        method: "POST",
+        headers: {
+            "User-Agent": UserAgent.chrome(),
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": embed,
+            "Origin": origin
+        },
+        body: JSON.stringify({ filecode: code, device: "android", codecs: [] }),
+        timeout: 30000
+    });
+    if (!r.ok) return "";
+    let j;
+    try {
+        j = r.json();
+    } catch (e) {
+        return "";
+    }
+    let u = j && (j.streaming_url || j.stream_url || j.url);
+    if (!u) return "";
+    u = String(u);
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    else if (u.charAt(0) === "/") u = origin + u;
+    return u;
+}
+
 function execute(url) {
     url = normalizeUrl(url);
     let response = http(url);
@@ -64,6 +98,10 @@ function execute(url) {
         let host = e.replace(/^https?:\/\/(?:www\.)?([^\/]+).*$/, "$1");
         let media = "";
         try {
+            media = vidaraStream(e);
+        } catch (err) {
+        }
+        if (!media) try {
             let r = fetch(e, {
                 headers: {
                     "User-Agent": UserAgent.chrome(),
