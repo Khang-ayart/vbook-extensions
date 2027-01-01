@@ -65,6 +65,41 @@ function findMedia(html, origin) {
     return "";
 }
 
+// Du phong cho trinh phat chay bang JS/ma hoa (vsembed, hgcloud...): mo bang trinh duyet an cua vBook,
+// bam Play roi bat cac request m3u8/mp4 ma trinh phat tu tai.
+function browserStream(embed) {
+    let b = null;
+    try {
+        b = Engine.newBrowser();
+        b.launch(embed, 5000);
+        try {
+            b.callJs("var q=['.vp-adgate','#player-button-container','.jw-icon-display','.jw-display-icon-container','video'];" +
+                "for(var i=0;i<q.length;i++){var e=document.querySelector(q[i]);if(e){try{e.click();}catch(x){}}}", 4000);
+        } catch (e1) {
+        }
+        let list = [];
+        try {
+            list = b.urls();
+        } catch (e2) {
+        }
+        if (typeof list === "string") list = list.split(/\s+/);
+        let mp4 = "";
+        for (let i = 0; i < list.length; i++) {
+            let u = String(list[i]);
+            if (/\.m3u8(\?|$)/i.test(u)) return u;
+            if (!mp4 && /\.mp4(\?|$)/i.test(u) && !/poster|thumb|preview/i.test(u)) mp4 = u;
+        }
+        return mp4;
+    } catch (e) {
+        return "";
+    } finally {
+        try {
+            if (b) b.close();
+        } catch (e3) {
+        }
+    }
+}
+
 function execute(url) {
     url = normalizeUrl(url);
     let response = http(url);
@@ -111,6 +146,12 @@ function execute(url) {
             });
             if (r.ok) media = findMedia(String(r.text()), e.replace(/^(https?:\/\/[^\/]+).*$/, "$1"));
         } catch (err) {
+        }
+        if (!media) {
+            try {
+                media = browserStream(e);
+            } catch (err) {
+            }
         }
         if (media) {
             sources.push({
