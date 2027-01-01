@@ -22,57 +22,47 @@ function cleanUrl(u) {
     return String(u).replace(/\\\//g, "/").replace(/\\u002F/gi, "/").replace(/&amp;/g, "&");
 }
 
-// Tim link m3u8/mp4 trong trang nhung (ca ban da giai goi)
-function findMedia(html) {
+// Tim link m3u8/mp4 trong trang nhung (ca ban da giai goi). Ho tro:
+//  - link tuyet doi .m3u8/.mp4 bat ky cho nao
+//  - kieu StreamWish/Vidhide: links={"hls2":"https://...","hls4":"/stream/.../master.m3u8"}
+//  - JWPlayer/Clappr: file:"...", sources:[{file:"..."}], src:"..."
+function findMedia(html, origin) {
     let texts = [html];
     let un = unpack(html);
     if (un) texts.push(un);
-    let re = /https?:(?:\\?\/){2}[^"'\s<>\\]+?\.(?:m3u8|mp4)(?:\?[^"'\s<>\\]*)?/ig;
+    // nhieu trang dung eval long nhau: giai them 1 lan
+    if (un) {
+        let un2 = unpack(un);
+        if (un2) texts.push(un2);
+    }
+    let abs = function (u) {
+        u = cleanUrl(u);
+        if (u.indexOf("//") === 0) return "https:" + u;
+        if (u.charAt(0) === "/") return origin + u;
+        return u;
+    };
+    let re = /https?:(?:\\?\/){2}[^"'\s<>]+?\.(?:m3u8|mp4)(?:\?[^"'\s<>\\]*)?/ig;
     for (let i = 0; i < texts.length; i++) {
-        let hits = texts[i].match(re);
+        let t = texts[i];
+        // 1) khoa hlsN / hls / file / src / source = "..." (ca duong dan tuong doi)
+        let keyRe = /["']?(hls\d*|file|src|source|stream|playlist)["']?\s*[:=]\s*["']((?:https?:)?\\?\/[^"']+?\.(?:m3u8|mp4)[^"']*|\/[^"']+)["']/ig;
+        let mm, best = "";
+        while ((mm = keyRe.exec(t))) {
+            let v = abs(mm[2]);
+            if (/\.(?:m3u8|mp4)/i.test(v) || /^hls/i.test(mm[1])) {
+                if (/\.m3u8/i.test(v) || /^hls/i.test(mm[1])) return v;
+                if (!best) best = v;
+            }
+        }
+        if (best) return best;
+        // 2) link tuyet doi bat ky
+        let hits = t.match(re);
         if (hits && hits.length) {
-            // uu tien m3u8 (master) truoc mp4
             for (let j = 0; j < hits.length; j++) if (/\.m3u8/i.test(hits[j])) return cleanUrl(hits[j]);
             return cleanUrl(hits[0]);
         }
-        let m = texts[i].match(/["']?(?:file|src|source|hls|url)["']?\s*[:=]\s*["']([^"']+\.(?:m3u8|mp4)[^"']*)["']/i);
-        if (m) return cleanUrl(m[1]);
     }
     return "";
-}
-
-// Trinh phat vidara.so: filecode = doan cuoi cua duong dan; trang nhung goi POST /api/stream
-// body {filecode, device, codecs} -> tra ve {streaming_url, title, thumbnail, subtitles, ...}
-function vidaraStream(embed) {
-    let m = embed.match(/^(https?:\/\/[^\/]+)\/(?:[a-z]+\/)*([^\/?#]+)(\?[^#]*)?/i);
-    if (!m) return "";
-    let origin = m[1], code = m[2], qs = m[3] || "";
-    let api = origin + "/api/stream" + qs.replace(/([?&])filecode=[^&]*&?/g, "$1").replace(/[?&]$/, "");
-    let r = fetch(api, {
-        method: "POST",
-        headers: {
-            "User-Agent": UserAgent.chrome(),
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/plain, */*",
-            "Referer": embed,
-            "Origin": origin
-        },
-        body: JSON.stringify({ filecode: code, device: "android", codecs: [] }),
-        timeout: 30000
-    });
-    if (!r.ok) return "";
-    let j;
-    try {
-        j = r.json();
-    } catch (e) {
-        return "";
-    }
-    let u = j && (j.streaming_url || j.stream_url || j.url);
-    if (!u) return "";
-    u = String(u);
-    if (u.indexOf("//") === 0) u = "https:" + u;
-    else if (u.charAt(0) === "/") u = origin + u;
-    return u;
 }
 
 function execute(url) {
@@ -86,6 +76,15 @@ function execute(url) {
     doc.select(".responsive-player iframe, .video-player iframe").forEach(function (f) {
         let s = absUrl(f.attr("src") || f.attr("data-src"));
         if (s && embeds.indexOf(s) < 0) embeds.push(s);
+    });
+    doc.select(".video-player-area [data-src], .video-player-area [data-embed], .video-player-area [data-iframe], .video-player-area [data-url]").forEach(function (el) {
+        ["data-src", "data-embed", "data-iframe", "data-url"].forEach(function (k) {
+            let v = String(el.attr(k) || "");
+            if (/^(?:https?:)?\/\/[^\s]+\/(?:e|embed|v|f)\//i.test(v)) {
+                v = absUrl(v);
+                if (embeds.indexOf(v) < 0) embeds.push(v);
+            }
+        });
     });
     if (!embeds.length) {
         let m = String(response.text()).match(/itemprop="embedURL"\s+content="([^"]+)"/i);
@@ -110,7 +109,7 @@ function execute(url) {
                 },
                 timeout: 30000
             });
-            if (r.ok) media = findMedia(String(r.text()));
+            if (r.ok) media = findMedia(String(r.text()), e.replace(/^(https?:\/\/[^\/]+).*$/, "$1"));
         } catch (err) {
         }
         if (media) {
@@ -122,7 +121,7 @@ function execute(url) {
     });
 
     if (!sources.length) {
-        return Response.error("Khong lay duoc link phat tu " + embeds[0] + " (trinh phat an link / can API rieng). Gui trang nhung de cap nhat script.");
+        return Response.error("Khong lay duoc link phat tu " + embeds.join(" , ") + " (host chua ho tro). Gui trang nhung cua host nay de cap nhat script.");
     }
     return Response.success(sources);
 }
